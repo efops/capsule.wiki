@@ -12,7 +12,7 @@ The words capsule uses, in the order you are likely to meet them. Each links to 
 | **Trust** | Public keys in `/etc/capsule/trust.d/`. A host runs only capsules sealed by one of them |
 | **Policy** | Conditions sealed into the manifest that must hold before it runs: approvals from named signers, a time window, a list of hosts |
 | **Log** | The host's own signed, chained record of every run and every refusal. Edits and deletions are detected |
-| **Telemetry** | A line every ten seconds from each capsule's supervisor: CPU, memory, throttling, pressure. `capsule metrics` compares a capsule with its own past and notes what is unusual. No daemon and no model |
+| **Telemetry** | A line every ten seconds from each capsule's supervisor: CPU, memory, throttling, pressure, disk bytes. `capsule metrics` compares a capsule with its own past and notes what is unusual; a program with a rhythm, such as a job every few minutes, is not noted each time it runs. No daemon and no model |
 | **Volume** | Data that outlives a run. With a `size` it has a hard cap; with `encrypt` it is unreadable off the host |
 
 ## Between capsules
