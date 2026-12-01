@@ -36,6 +36,6 @@ The words capsule uses, in the order you are likely to meet them. Each links to 
 
 ## Cryptography
 
-Signatures and key wraps are hybrid: a classical algorithm together with a post-quantum one, so that breaking either alone is not enough. The [README](https://github.com/efops/capsule#cryptography) has the details.
+Signatures and key wraps are hybrid: a classical algorithm together with a post-quantum one, so that breaking either alone is not enough. Since 0.8.0 the post-quantum half is at the highest standard level: ML-DSA-87 for signatures and ML-KEM-1024 for key wraps and tunnels. Keys and hosts made before 0.8.0 keep the level they have (ML-DSA-65, ML-KEM-768) and go on working; `capsule host` says which level a host is. The [README](https://github.com/efops/capsule#cryptography) has the details.
 
 Read on: the [Guide](https://github.com/efops/capsule/blob/main/docs/GUIDE.md) walks through all of this with commands.
