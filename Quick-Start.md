@@ -38,6 +38,7 @@ Change anything in `hello/` and `run` refuses until it is sealed again. `capsule
 ```sh
 capsule ps                      # running capsules, with usage and limits
 capsule metrics                 # how each has done over time, and what is out of the ordinary
+capsule dashboard               # the same as a page with charts; it prints an address to open
 capsule kill <id>
 capsule log                     # the host's signed record of every run and refusal
 ```
