@@ -7,8 +7,8 @@ capsule is one static program with no dependencies of its own. It runs on Linux;
 Download the archive for your machine from the [latest release](https://github.com/efops/capsule/releases/latest): `amd64` for x86-64 (`uname -m` prints `x86_64`), `arm64` for `aarch64`.
 
 ```sh
-tar xzf capsule-0.8.0-linux-amd64.tar.gz
-cd capsule-0.8.0-linux-amd64
+tar xzf capsule-0.9.0-linux-amd64.tar.gz
+cd capsule-0.9.0-linux-amd64
 sudo sh dist/install.sh capsule
 capsule version
 ```
