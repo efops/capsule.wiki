@@ -50,4 +50,4 @@ Privately, as the [security policy](https://github.com/efops/capsule/blob/main/S
 
 ## What licence is it under?
 
-Apache 2.0.
+The Functional Source License 1.1 (FSL-1.1-ALv2), from version 0.14.0: free to use, change and pass on, except as a commercial product or service that substitutes for capsule. Each version becomes Apache 2.0 two years after its release. Versions up to 0.13.0 were released under Apache 2.0 and stay so.
