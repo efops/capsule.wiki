@@ -7,7 +7,7 @@ capsule is one static program with no dependencies of its own. It runs on Linux;
 On the Linux host:
 
 ```sh
-curl -fsSL https://efops.github.io/capsule/install.sh | sudo sh
+curl -fsSL https://runcapsule.io/install.sh | sudo sh
 ```
 
 It picks the build for the machine, downloads the latest release, checks it against the release's SHA-256 list, installs the packages capsule's features use on the distribution, and runs the installer described below. Run it again to upgrade.
@@ -19,7 +19,7 @@ It picks the build for the machine, downloads the latest release, checks it agai
 | Install another release | `... \| sudo CAPSULE_VERSION=0.16.0 sh` |
 | Leave the distribution's packages alone | `... \| sudo CAPSULE_DEPS=no sh` |
 
-On Alpine, as root: `wget -qO- https://efops.github.io/capsule/install.sh | sh`.
+On Alpine, as root: `wget -qO- https://runcapsule.io/install.sh | sh`.
 
 To look first, [read the script](https://github.com/efops/capsule/blob/main/site/install.sh), or install by hand as follows.
 
