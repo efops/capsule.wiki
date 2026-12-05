@@ -2,7 +2,28 @@
 
 capsule is one static program with no dependencies of its own. It runs on Linux; see [[Supported Systems]] for the distributions it is tested on.
 
-## From a release
+## In one line
+
+On the Linux host:
+
+```sh
+curl -fsSL https://efops.github.io/capsule/install.sh | sudo sh
+```
+
+It picks the build for the machine, downloads the latest release, checks it against the release's SHA-256 list, installs the packages capsule's features use on the distribution, and runs the installer described below. Run it again to upgrade.
+
+| To | Add |
+|---|---|
+| Remove capsule, keeping settings and data | `... \| sudo sh -s -- remove` |
+| Remove it with settings and data | `... \| sudo sh -s -- remove --purge` |
+| Install another release | `... \| sudo CAPSULE_VERSION=0.16.0 sh` |
+| Leave the distribution's packages alone | `... \| sudo CAPSULE_DEPS=no sh` |
+
+On Alpine, as root: `wget -qO- https://efops.github.io/capsule/install.sh | sh`.
+
+To look first, [read the script](https://github.com/efops/capsule/blob/main/site/install.sh), or install by hand as follows.
+
+## From a release, by hand
 
 Download the archive for your machine from the [latest release](https://github.com/efops/capsule/releases/latest): `amd64` for x86-64 (`uname -m` prints `x86_64`), `arm64` for `aarch64`.
 
