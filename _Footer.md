@@ -1,1 +1,1 @@
-capsule is source-available under the Functional Source License 1.1 (Apache 2.0 after two years). This wiki describes release 0.16.0; the documentation in the repository is the reference for each version.
+capsule is source-available under the Functional Source License 1.1 (Apache 2.0 after two years). This wiki describes release 0.17.0; the documentation in the repository is the reference for each version.
