@@ -9,6 +9,7 @@ The words capsule uses, in the order you are likely to meet them. Each links to 
 | **Capsule** | A directory with a manifest (`capsule.json`), a root filesystem and a signature over both. Not an image: there are no layers and no registry |
 | **Manifest** | What to run and what it may use: command, limits, volumes, network, policy. An unknown field is an error, so a typo cannot silently turn a setting off |
 | **Seal** | The signature over manifest and root filesystem. Change either and the seal no longer matches |
+| **Guard** | The kernel holding a stored capsule to its seal, with fs-verity: it refuses any write to the files a host runs, root's included, and checks every block read from disk. Unasked on btrfs; `sudo capsule guard on` for ext4 and XFS; the line `verity` in `/etc/capsule/require` makes a host refuse anything unguarded |
 | **Trust** | Public keys in `/etc/capsule/trust.d/`. A host runs only capsules sealed by one of them |
 | **Policy** | Conditions sealed into the manifest that must hold before it runs: approvals from named signers, a time window, a list of hosts |
 | **Log** | The host's own signed, chained record of every run and every refusal. Edits and deletions are detected |

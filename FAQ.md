@@ -8,6 +8,10 @@ No. There is no daemon, no image format, no layers and no registry. A capsule is
 
 Three checks, every time, before anything starts: the seal must match the files, the signer must be a key this host trusts, and the policy sealed into the manifest must hold. A refusal is written to the host's signed log.
 
+## Does the kernel itself enforce the seal?
+
+Where the filesystem can, yes. Since 0.18.0 every file of the copy a host runs is put under fs-verity, part of Linux since 5.4. The kernel then refuses any write to those files, whoever asks, and checks every block it reads from the disk. `capsule guard` shows the state; `sudo capsule guard on` turns it on for ext4, and on XFS has each capsule kept in an ext4 filesystem of its own. fs-verity holds a file's contents, not the folder it is in, so root can still replace a whole file; the next start notices. See [the design reference](https://github.com/efops/capsule#the-kernel-guards-what-was-sealed).
+
 ## Do I need root?
 
 No. Capsules run without root in a user namespace. Membership of the `capsule` group adds, through the helper, the few things only root can do: fast tunnels, sized and encrypted volumes, ports below 1024 and the latency profile. Without root needs systemd; see [[Supported Systems]].
