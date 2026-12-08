@@ -34,7 +34,7 @@ About one lease (seconds) by default. With a hot standby and `detect` set, a sta
 
 ## Which Linux distributions are supported?
 
-Ubuntu, Debian, Rocky Linux (the RHEL family), Fedora and openSUSE fully, and Alpine as root. See [[Supported Systems]].
+Ubuntu, Debian, Rocky Linux (the RHEL family), Fedora, openSUSE, Arch and Alpine, as root and without root. See [[Supported Systems]].
 
 ## Does it run on macOS or Windows?
 

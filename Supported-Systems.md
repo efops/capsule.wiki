@@ -9,9 +9,10 @@ Every test suite is run on each of these before a release, as root and without r
 | Rocky Linux 9 (and so the RHEL 9 family) | 5.14 | SELinux enforcing. Encryption uses dm-crypt and needs `cryptsetup` |
 | Fedora 43 | 6.17 | SELinux enforcing |
 | openSUSE Leap 15.6 | 6.4 | |
-| Alpine 3.23 | 6.18 | No systemd: as root only, with fewer features (below) |
+| Arch Linux (rolling) | 7.3 | Installed from the `capsule-bin` recipe |
+| Alpine 3.23 | 6.18 | No systemd: OpenRC and capsule's own services do its part (below) |
 
-Other distributions with a kernel of 5.11 or newer and cgroup v2 should work but have not been tested. Not tested: arm64 on distributions other than Ubuntu, RHEL itself, and Arch.
+Other distributions with a kernel of 5.11 or newer and cgroup v2 should work but have not been tested. Not tested: arm64 on distributions other than Ubuntu, and RHEL itself. For Nix and NixOS there is a flake with a module: `nix run github:efops/capsule`; see INSTALL.md in the repository.
 
 ## Packages
 
@@ -29,15 +30,16 @@ These cover every feature:
 
 Mount cgroup v2 first: set `rc_cgroup_mode="unified"` in `/etc/rc.conf`, then `rc-update add cgroups boot && rc-service cgroups start`.
 
-| Works, as root | Does not work yet |
-|---|---|
-| The sandbox, policy, volumes, encryption | Running without root |
-| Mesh and cells | The helper |
-| Scaling | `run` orders |
-| The latency profile | The tissue |
-| Running as a service, through the OpenRC script | |
+Since 0.19.0 everything then works as it does with systemd, as root and without root. What systemd does elsewhere, these do here:
 
-The right-hand column relies on systemd; [issue #16](https://github.com/efops/capsule/issues/16) tracks it.
+| systemd gives | Without it |
+|---|---|
+| A user's session, with a cgroup they may manage | The helper gives each run of a member of the `capsule` group a cgroup of its own |
+| `capsule-helper.socket` | The service `capsule-helper`, which the installer turns on |
+| A transient unit for a capsule an order or the tissue starts | A keeper: one process of capsule's per such capsule |
+| `capsule-orders.timer` | The service `capsule-orders`, not turned on until you do; for a user's capsules, a link `capsule-orders.<user>` |
+
+To run without root there, be in the `capsule` group and have entries in `/etc/subuid` and `/etc/subgid`, which `adduser` does not make on Alpine. A capsule runs as a service through the installed OpenRC script:
 
 ```sh
 ln -s capsule /etc/init.d/capsule.notes
