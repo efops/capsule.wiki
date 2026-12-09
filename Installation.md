@@ -16,7 +16,7 @@ On Debian, Ubuntu, Fedora, the RHEL family, openSUSE, Arch and Alpine it adds ca
 |---|---|
 | Remove capsule, keeping settings and data | `... \| sudo sh -s -- remove` |
 | Remove it with settings and data | `... \| sudo sh -s -- remove --purge` |
-| Install another release | `... \| sudo CAPSULE_VERSION=0.20.0 sh` |
+| Install another release | `... \| sudo CAPSULE_VERSION=0.21.0 sh` |
 | Use the archive even where there is a package | `... \| sudo CAPSULE_METHOD=archive sh` |
 
 On Alpine, as root: `wget -qO- https://runcapsule.io/install.sh | sh`.
@@ -64,8 +64,8 @@ A package puts the program in `/usr/bin`; the archive's installer, below, puts i
 Download the archive for your machine from the [latest release](https://github.com/efops/capsule/releases/latest): `amd64` for x86-64 (`uname -m` prints `x86_64`), `arm64` for `aarch64`.
 
 ```sh
-tar xzf capsule-0.20.0-linux-amd64.tar.gz
-cd capsule-0.20.0-linux-amd64
+tar xzf capsule-0.21.0-linux-amd64.tar.gz
+cd capsule-0.21.0-linux-amd64
 sudo sh dist/install.sh capsule
 capsule version
 ```
