@@ -9,7 +9,7 @@ Every test suite is run on each of these before a release, as root and without r
 | Rocky Linux 9 (and so the RHEL 9 family) | 5.14 | SELinux enforcing. Encryption uses dm-crypt and needs `cryptsetup` |
 | Fedora 43 | 6.17 | SELinux enforcing |
 | openSUSE Leap 15.6 | 6.4 | |
-| Arch Linux (rolling) | 7.3 | Installed from the `capsule-bin` recipe |
+| Arch Linux (rolling) | 7.3 | Installed with pacman from capsule's own repository (package `runcapsule-bin`, since 0.20.0) |
 | Alpine 3.23 | 6.18 | No systemd: OpenRC and capsule's own services do its part (below) |
 
 Other distributions with a kernel of 5.11 or newer and cgroup v2 should work but have not been tested. Not tested: arm64 on distributions other than Ubuntu, and RHEL itself. For Nix and NixOS there is a flake with a module: `nix run github:efops/capsule`; see INSTALL.md in the repository.

@@ -10,13 +10,13 @@ On the Linux host:
 curl -fsSL https://runcapsule.io/install.sh | sudo sh
 ```
 
-On Debian, Ubuntu, Fedora, the RHEL family, openSUSE and Alpine it adds capsule's signed package repository and installs the package with the distribution's own package manager, so capsule is upgraded with the rest of the system. On other distributions it downloads the latest release's archive, checks it against the release's SHA-256 list and runs the installer described below. Run it again to upgrade.
+On Debian, Ubuntu, Fedora, the RHEL family, openSUSE, Arch and Alpine it adds capsule's signed package repository and installs the package with the distribution's own package manager, so capsule is upgraded with the rest of the system. On other distributions it downloads the latest release's archive, checks it against the release's SHA-256 list and runs the installer described below. Run it again to upgrade.
 
 | To | Add |
 |---|---|
 | Remove capsule, keeping settings and data | `... \| sudo sh -s -- remove` |
 | Remove it with settings and data | `... \| sudo sh -s -- remove --purge` |
-| Install another release | `... \| sudo CAPSULE_VERSION=0.19.0 sh` |
+| Install another release | `... \| sudo CAPSULE_VERSION=0.20.0 sh` |
 | Use the archive even where there is a package | `... \| sudo CAPSULE_METHOD=archive sh` |
 
 On Alpine, as root: `wget -qO- https://runcapsule.io/install.sh | sh`.
@@ -64,8 +64,8 @@ A package puts the program in `/usr/bin`; the archive's installer, below, puts i
 Download the archive for your machine from the [latest release](https://github.com/efops/capsule/releases/latest): `amd64` for x86-64 (`uname -m` prints `x86_64`), `arm64` for `aarch64`.
 
 ```sh
-tar xzf capsule-0.19.0-linux-amd64.tar.gz
-cd capsule-0.19.0-linux-amd64
+tar xzf capsule-0.20.0-linux-amd64.tar.gz
+cd capsule-0.20.0-linux-amd64
 sudo sh dist/install.sh capsule
 capsule version
 ```
